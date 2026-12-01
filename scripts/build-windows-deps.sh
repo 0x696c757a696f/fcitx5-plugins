@@ -136,7 +136,7 @@ includedir=\${prefix}/include
 Name: libcskk
 Description: SKK (Simple Kana Kanji) henkan library
 Version: 4.0.0
-Libs: -L\${libdir} -lcskk -lxkbcommon -lkernel32 -lntdll -luserenv -lws2_32 -ldbghelp -lunwind
+Libs: -L\${libdir} -lcskk -lxkbcommon -lkernel32 -lntdll -lsynchronization -luserenv -lws2_32 -ldbghelp -lunwind
 Cflags: -I\${includedir}
 PC
 package_dep cskk
