@@ -14,6 +14,7 @@ options=(
   KEYMAN:keyman
   KKC:kkc
   M17N:m17n
+  MCBOPOMOFO:mcbopomofo
   MOZC:mozc
   RIME:rime
   SAYURA:sayura

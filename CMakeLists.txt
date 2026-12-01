@@ -23,6 +23,7 @@ option(JYUTPING "" ON)
 option(KEYMAN "" ON)
 option(KKC "" ON)
 option(M17N "" ON)
+option(MCBOPOMOFO "" ON)
 option(MOZC "" ON)
 option(RIME "" ON)
 option(SAYURA "" ON)
@@ -156,7 +157,7 @@ set_target_properties(Chewing_static PROPERTIES
 if (WIN32)
     # System libraries the Rust standard library needs.
     set_target_properties(Chewing_static PROPERTIES
-        INTERFACE_LINK_LIBRARIES "advapi32;bcrypt;dbghelp;kernel32;ntdll;unwind;userenv;ws2_32"
+        INTERFACE_LINK_LIBRARIES "advapi32;bcrypt;dbghelp;kernel32;ntdll;synchronization;unwind;userenv;ws2_32"
     )
 endif()
 set(CHEWING_TARGET Chewing_static)
@@ -251,6 +252,28 @@ if (WIN32)
 endif()
 set(M17N_TARGET m17n_static)
 add_subdirectory(fcitx5-m17n)
+endif()
+
+# mcbopomofo
+if (MCBOPOMOFO)
+    set(MCBOPOMOFO_DEPS_ROOT "${PROJECT_BINARY_DIR}/mcbopomofo-deps")
+    set(MCBOPOMOFO_DEPS_PREFIX "${MCBOPOMOFO_DEPS_ROOT}/usr")
+    set(ICU_ROOT "${MCBOPOMOFO_DEPS_PREFIX}" CACHE PATH "" FORCE)
+    set(ICU_INCLUDE_DIR "${MCBOPOMOFO_DEPS_PREFIX}/include" CACHE PATH "" FORCE)
+    set(ICU_UC_LIBRARY "${MCBOPOMOFO_DEPS_PREFIX}/lib/libicuuc.a" CACHE FILEPATH "" FORCE)
+    set(ICU_UC_LIBRARY_RELEASE "${MCBOPOMOFO_DEPS_PREFIX}/lib/libicuuc.a" CACHE FILEPATH "" FORCE)
+    set(ICU_I18N_LIBRARY "${MCBOPOMOFO_DEPS_PREFIX}/lib/libicui18n.a" CACHE FILEPATH "" FORCE)
+    set(ICU_I18N_LIBRARY_RELEASE "${MCBOPOMOFO_DEPS_PREFIX}/lib/libicui18n.a" CACHE FILEPATH "" FORCE)
+    set(ICU_DATA_LIBRARY "${MCBOPOMOFO_DEPS_PREFIX}/lib/libicudata.a" CACHE FILEPATH "" FORCE)
+    set(ICU_DATA_LIBRARY_RELEASE "${MCBOPOMOFO_DEPS_PREFIX}/lib/libicudata.a" CACHE FILEPATH "" FORCE)
+    set(ENV{PKG_CONFIG_SYSROOT_DIR} "${MCBOPOMOFO_DEPS_ROOT}")
+    set(ENV{PKG_CONFIG_PATH} "${MCBOPOMOFO_DEPS_PREFIX}/lib/pkgconfig")
+    add_subdirectory(fcitx5-mcbopomofo)
+    set(ENV{PKG_CONFIG_SYSROOT_DIR} "${PROJECT_BINARY_DIR}")
+    set(ENV{PKG_CONFIG_PATH} "${PREBUILDER_LIB_DIR}/pkgconfig")
+    target_include_directories(McBopomofoLib BEFORE PRIVATE "${MCBOPOMOFO_DEPS_PREFIX}/include")
+    target_include_directories(mcbopomofo BEFORE PRIVATE "${MCBOPOMOFO_DEPS_PREFIX}/include")
+    target_link_libraries(mcbopomofo PRIVATE "${MCBOPOMOFO_DEPS_PREFIX}/lib/libicudata.a")
 endif()
 
 # mozc

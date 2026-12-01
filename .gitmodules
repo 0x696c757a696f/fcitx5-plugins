@@ -118,3 +118,6 @@
 [submodule "deps/wil"]
 	path = deps/wil
 	url = https://github.com/microsoft/wil
+[submodule "fcitx5-mcbopomofo"]
+	path = fcitx5-mcbopomofo
+	url = https://github.com/openvanilla/fcitx5-mcbopomofo.git
