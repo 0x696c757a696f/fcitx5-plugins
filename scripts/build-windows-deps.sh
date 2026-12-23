@@ -237,6 +237,10 @@ sed -i 's/\r$//' fcitx5-mozc/scripts/*.sh
 mozc_data=$ROOT/cache/mozc_data.inc
 # curl may be a native MSYS2 build, which needs a Windows path.
 [[ -f $mozc_data ]] || curl --retry 3 -fsSL -o $(cygpath -m $mozc_data) https://github.com/fcitx-contrib/fcitx5-mozc/releases/download/latest/mozc_data.inc
+# mingw-w64 headers now define WriteRelease and ReadAcquire in winnt.h; wil's
+# own copies for older headers conflict with them.
+sed -i -e '/inline void WriteRelease(long\* p, long v)/,+3d' \
+  -e '/inline long ReadAcquire(const long\* p)/,+3d' deps/wil/include/wil/common.h
 mozc_build=build/deps-$ARCH/libmozc
 mkdir -p $mozc_build/data_manager/oss
 cp $mozc_data $mozc_build/data_manager/oss/mozc_data.inc
